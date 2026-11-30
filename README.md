@@ -2,6 +2,7 @@
 
 [![Kernel certificate](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/kernel-certificate.yml)
 [![Lean header](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/lean-header.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609488.svg)](https://doi.org/10.5281/zenodo.24609488)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
@@ -33,6 +34,13 @@ only certificate of record.
 lake exe cache get
 lake build
 ```
+
+## Related Zenodo records
+
+Both records list this repository as a related identifier:
+
+- [10.5281/zenodo.24609488](https://doi.org/10.5281/zenodo.24609488) (concept DOI): Euler's Form for Odd Perfect Numbers: Machine-Verified Statement, Kernel Certificate, and Reproducibility Notes
+- [10.5281/zenodo.24608883](https://doi.org/10.5281/zenodo.24608883) (concept DOI): Euler's Form for Odd Perfect Numbers: A Machine-Verified Statement and Reproducibility Notes
 
 ## Status
 See [docs/STATUS.md](docs/STATUS.md).
