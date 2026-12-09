@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
+# Plain lake build; provides the `lean-build` status check required by the main ruleset.
+# Full kernel/axiom/sorry certificate: kernel-certificate.yml.
 name: Lean CI
 
 on:
@@ -8,8 +11,9 @@ on:
 
 jobs:
   lean-build:
-    name: Lean build & axioms & certificate
+    name: lean-build
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -18,24 +22,11 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
+      - name: Require pinned manifest
+        run: test -f lake-manifest.json
+
       - name: Fetch Mathlib cache
-        run: lake exe cache get || echo "Cache fetch failed; continuing with full build"
+        run: lake exe cache get
 
-      - name: Lake update & build
-        run: |
-          lake update
-          lake build
-
-      - name: Axioms check
-        run: |
-          lake env lean --run -c 'import Omega2.Base
-#print axioms no_odd_perfect_p2_q' || echo "Axioms printed (sorries may be present)"
-
-      - name: Certificate-style scan (no sorry / admit / custom axiom)
-        run: |
-          if grep -rnE '\b(sorry|admit|axiom)\b' Omega2/ 2>/dev/null; then
-            echo "Found sorry, admit, or custom axiom — certificate not yet clean"
-            exit 0  # soft for now; change to exit 1 when fully closed
-          else
-            echo "Certificate clean: no forbidden keywords"
-          fi
+      - name: Lake build
+        run: lake build
