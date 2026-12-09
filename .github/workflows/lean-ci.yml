@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Licensed under Apache-2.0.
+# Plain lake build; provides the `lean-build` status check required by the main ruleset.
+# Full kernel/axiom/sorry certificate: kernel-certificate.yml.
 name: Lean CI
 
 on:
@@ -8,8 +11,9 @@ on:
 
 jobs:
   lean-build:
-    name: Lean build & axioms
+    name: lean-build
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -18,10 +22,11 @@ jobs:
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> $GITHUB_PATH
 
-      - name: Fetch Mathlib cache
-        run: lake exe cache get || echo "Cache fetch failed; continuing"
+      - name: Require pinned manifest
+        run: test -f lake-manifest.json
 
-      - name: Lake update & build
-        run: |
-          lake update
-          lake build
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: Lake build
+        run: lake build
