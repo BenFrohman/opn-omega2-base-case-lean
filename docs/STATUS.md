@@ -1,5 +1,8 @@
 # Status
 
-**Machine-checked formalization of the ω(N)=2 base case of Steuerwald’s theorem; existence of an odd perfect number remains open.**
+**Lean 4 formalization of the ω(N)=2 base case: no odd perfect number of the form p²q with distinct odd primes p, q; existence of an odd perfect number remains open.**
 
-The abundancy-index argument and the 2-adic case analysis are elementary and fully expandable with standard Mathlib tactics. Once the remaining short expansions are discharged, `#print axioms` reports only the standard three axioms.
+The proof expands σ₁ multiplicatively and uses the integer abundancy bound
+15·σ₁(p²q) ≤ 26·p²q (equality at p = 3, q = 5). The kernel status of each commit
+(0 sorry, standard axioms only, leanchecker replay) is reported by the Kernel certificate
+CI run and its uploaded artifact.
