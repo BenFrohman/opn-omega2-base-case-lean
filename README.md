@@ -14,7 +14,7 @@ Lean 4 + Mathlib formalization of the elementary base case: there is no odd perf
 **Copyright**: (c) 2026 Benjamin Stanley Frohman
 
 ## Claim
-**Machine-checked formalization of the ω(N)=2 base case of Steuerwald’s theorem; existence of an odd perfect number remains open.**
+Machine-checked formalization of the ω(N)=2 base case of Steuerwald’s theorem (the general existence of an odd perfect number remains open).
 
 ## What is formalized
 All in [`Omega2/Base.lean`](Omega2/Base.lean):
