@@ -63,7 +63,7 @@ def main(argv):
     if mode != "fresh-only":
         for m in missing_own:
             problems.append(f"module NOT replayed by lean4lean: {m}")
-    if mode in ("fresh", "fresh-only"):
+    if mode in ("fresh", "fresh-only", "fresh-serial"):
         closure = set()
         for m in fresh:
             if m not in src:
@@ -75,7 +75,10 @@ def main(argv):
                         closure.add(d); stack.append(d)
         for m in sorted(src - closure):
             problems.append(f"module NOT covered by any lean4lean --fresh replay: {m}")
-        if mode == "fresh-only":
+        if mode == "fresh-serial":
+            print(f"source modules: {len(src)}  covered by lean4lean --fresh: {len(src & closure)}  "
+                  f"per-module replay: not run (a root module name is a prefix of its submodules; the unmodified lean4lean replays those modules concurrently)")
+        elif mode == "fresh-only":
             print(f"source modules: {len(src)}  covered by lean4lean --fresh: {len(src & closure)}  "
                   f"per-module replay: not run (unmodified lean4lean for this toolchain crashes in per-module mode)")
         else:
