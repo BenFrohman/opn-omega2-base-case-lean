@@ -1,5 +1,7 @@
 # Odd Perfect Numbers — ω(N) = 2 Base Case of Steuerwald
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609380.svg)](https://doi.org/10.5281/zenodo.24609380)
+
 [![Kernel certificate](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/kernel-certificate.yml)
 [![Lean header](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/opn-omega2-base-case-lean/actions/workflows/lean-header.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24609488.svg)](https://doi.org/10.5281/zenodo.24609488)
@@ -48,3 +50,7 @@ See [docs/STATUS.md](docs/STATUS.md).
 ## License
 Apache License 2.0. Copyright (c) 2026 Benjamin Stanley Frohman.
 See [LICENSE](LICENSE).
+
+## Paper
+
+- Published Zenodo paper (10.5281/zenodo.24609380): [opn_euler_form.pdf](paper/opn_euler_form.pdf)
